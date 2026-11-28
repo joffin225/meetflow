@@ -8,9 +8,9 @@
 Local AI turns recordings into speaker-labelled transcripts, minutes, accountable action items and a dependency-aware roadmap.</p>
 
 <p align="center">
-  🌐 <b>Website:</b> <a href="https://git@github.com:joffin225.github.io/meetflow.git/">your-github-username.github.io/meetflow</a> ·
-  ▶️ <b>Live demo:</b> <a href="https://git@github.com:joffin225.github.io/meetflow.git/demo/">try it in your browser</a> ·
-  ⬇️ <b>Download:</b> <a href="https://github.com/git@github.com:joffin225/meetflow.git/releases/latest/download/MeetFlow-macOS-arm64.dmg">MeetFlow for macOS (.dmg)</a>
+  🌐 <b>Website:</b> <a href="https://joffin225.github.io/meetflow/">joffin225.github.io/meetflow</a> ·
+  ▶️ <b>Live demo:</b> <a href="https://joffin225.github.io/meetflow/demo/">try it in your browser</a> ·
+  ⬇️ <b>Download:</b> <a href="https://github.com/joffin225/meetflow/releases/latest/download/MeetFlow-macOS-arm64.dmg">MeetFlow for macOS (.dmg)</a>
 </p>
 
 <p align="center"><img src="site/assets/screens/actions.jpg" width="900" alt="MeetFlow: action items with owners, deadlines, warnings and transcript evidence"></p>
@@ -35,7 +35,7 @@ Recording ─► Transcript with speakers ─► (you review) ─► Minutes · 
 
 **Mac app (Apple silicon, macOS 13+, 16 GB RAM recommended):**
 
-1. Download **[MeetFlow-macOS-arm64.dmg](https://github.com/git@github.com:joffin225/meetflow.git/releases/latest/download/MeetFlow-macOS-arm64.dmg)** from [Releases](https://github.com/git@github.com:joffin225/meetflow.git/releases).
+1. Download **[MeetFlow-macOS-arm64.dmg](https://github.com/joffin225/meetflow/releases/latest/download/MeetFlow-macOS-arm64.dmg)** from [Releases](https://github.com/joffin225/meetflow/releases).
 2. Open it and drag **MeetFlow** to **Applications**.
 3. Open MeetFlow. The first time, macOS asks you to confirm an app from the internet: click **Done**, then go to
    **System Settings → Privacy & Security** and click **Open Anyway**.
@@ -60,10 +60,10 @@ See [section 4 of the guide](docs/DEPLOYMENT_GUIDE.md#4-optional-run-on-windows-
 <details><summary><b>Developers: run from source</b></summary>
 
 ```bash
-git clone https://github.com/git@github.com:joffin225/meetflow.git.git && cd meetflow
+git clone https://github.com/joffin225/meetflow.git && cd meetflow
 scripts/setup_mac.sh      # Python env, packages, AI models, tests (needs FFmpeg + Ollama)
 scripts/run_local.sh      # opens http://localhost:8000
-python3 packaging/macos/build_app.py --repo git@github.com:joffin225/meetflow.git   # builds dist/MeetFlow-macOS-arm64.dmg
+python3 packaging/macos/build_app.py --repo joffin225/meetflow   # builds dist/MeetFlow-macOS-arm64.dmg
 ```
 
 No recording handy? `python scripts/make_sample_meeting.py samples/weekly_review.m4a` creates a 3-person test

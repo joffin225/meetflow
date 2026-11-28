@@ -112,7 +112,7 @@ building.)*
 1. On github.com, click **+ → New repository**:
    - Name: `meetflow`.
    - Visibility: **Public**, like Utter. GitHub Pages is free only for public repositories.
-   - No README or licence; the project already has a README.
+   - Don't add a README; the project has its own. (If GitHub created one, `git pull origin main --allow-unrelated-histories` before the first push.)
 2. In Terminal:
 
 ```bash
@@ -129,7 +129,7 @@ git push -u origin main
 > **Your data stays private.** Recordings, `.env`, the database, `build/` and `dist/` are excluded by `.gitignore`.
 > The only audio in the repository is the synthetic demo sample.
 >
-> **Licence.** To let others reuse the code, add a `LICENSE` file (Utter uses MIT).
+> **Licence.** MeetFlow is MIT-licensed (`LICENSE`), like Utter.
 
 ### 3.2 Turn on the website
 
@@ -211,9 +211,9 @@ Not needed for the Mac app. Use this to run MeetFlow on Windows (WSL2 + Docker D
 a team signs into from the browser. One container serves the same interface on port 8000.
 
 ```bash
-git clone https://github.com/git@github.com:joffin225/meetflow.git.git && cd meetflow
+git clone https://github.com/joffin225/meetflow.git && cd meetflow
 cp .env.example .env          # set MI_UI_PASSWORD (required) and HF_TOKEN (speaker detection)
-docker compose up -d --build  # or, with a released image: set MEETFLOW_IMAGE=ghcr.io/git@github.com:joffin225/meetflow.git:1.0.0
+docker compose up -d --build  # or, with a released image: set MEETFLOW_IMAGE=ghcr.io/joffin225/meetflow:1.0.0
                               #   then: docker compose pull && docker compose up -d --no-build
 ```
 

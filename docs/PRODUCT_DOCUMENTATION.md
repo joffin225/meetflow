@@ -1,6 +1,6 @@
 # MeetFlow: product documentation
 
-**Version 1.0 · November 2026** · Website and live demo: https://git@github.com:joffin225.github.io/meetflow.git/
+**Version 1.0 · November 2026** · Website and live demo: https://joffin225.github.io/meetflow/
 
 MeetFlow is the product name of the *Meeting Intelligence & Execution Planner* specification.
 
