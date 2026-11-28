@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies (tests use fake models, so skip the heavy speech stack)
+        run: |
+          grep -vE "^(faster-whisper|pyannote|torch|torchaudio)" requirements.txt > /tmp/requirements-ci.txt
+          pip install -r /tmp/requirements-ci.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Check web app JavaScript syntax
+        run: find web desktop -name "*.js" -print0 | xargs -0 -n1 node --check
+      - name: Check the public site builds
+        run: python scripts/build_site.py build --repo "${{ github.repository }}"

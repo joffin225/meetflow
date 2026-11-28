@@ -1,0 +1,4 @@
+# Optional: experiment tracking for benchmark runs (scripts/evaluate.py --mlflow)
+-r requirements.txt
+mlflow>=2.14
+pyannote.metrics>=3.2

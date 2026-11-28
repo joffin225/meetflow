@@ -1,0 +1,83 @@
+# Publishes the landing page + live demo (a read-only copy of the real web app) to GitHub Pages.
+#
+# Default: this repository's own Pages site  ->  https://<owner>.github.io/<repo>/
+#   One-time: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+#
+# Optional short URL like https://meetflow-app.github.io/ (a separate "<org>.github.io" site repository):
+#   set repository variable PAGES_REPO=meetflow-app/meetflow-app.github.io and secret PAGES_DEPLOY_KEY
+#   (see docs/DEPLOYMENT_GUIDE.md, section 2.5). The built site is then pushed to that repository instead.
+# Optional custom domain for the default setup: set repository variable SITE_URL=https://meetflow.example.org/
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "web/**", "scripts/build_site.py", "backend/version.py", ".github/workflows/pages.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.PAGES_REPO == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Assemble site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python scripts/build_site.py build --repo "${{ github.repository }}" --out _site ${SITE_URL:+--site-url "$SITE_URL"}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  publish-to-site-repo:
+    if: vars.PAGES_REPO != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Assemble site
+        env:
+          PAGES_REPO: ${{ vars.PAGES_REPO }}
+        run: python scripts/build_site.py build --repo "${{ github.repository }}" --out _site --site-url "https://${PAGES_REPO#*/}/"
+      - name: Push to ${{ vars.PAGES_REPO }}
+        env:
+          PAGES_REPO: ${{ vars.PAGES_REPO }}
+          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          [ -n "$DEPLOY_KEY" ] || { echo "Secret PAGES_DEPLOY_KEY is missing (see docs/DEPLOYMENT_GUIDE.md 2.5)"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          cd _site
+          git init -q -b main
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Deploy site from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push --force "git@github.com:${PAGES_REPO}.git" main

@@ -1,0 +1,97 @@
+# MeetFlow on a server (or any Linux box).
+#
+#   Prebuilt image (fastest):  set MEETFLOW_IMAGE in .env, then  docker compose pull && docker compose up -d
+#   Build from source:         docker compose up -d --build
+#
+# Then open http://<server>:8000  (or https://<your-domain> with the "https" profile).
+# On a Mac, prefer running natively (scripts/run_local.sh): Docker on macOS cannot use the Apple GPU.
+name: meetflow
+
+x-app-env: &app-env
+  MI_STORAGE_DIR: /data
+  MI_LLM_PROVIDER: ${MI_LLM_PROVIDER:-ollama}
+  MI_LLM_MODEL: ${MI_LLM_MODEL:-qwen3.5:4b}
+  MI_LLM_BASE_URL: ${MI_LLM_BASE_URL:-http://ollama:11434}
+  MI_LLM_API_KEY: ${MI_LLM_API_KEY:-}
+  MI_ALLOW_EXTERNAL_LLM: ${MI_ALLOW_EXTERNAL_LLM:-false}
+  MI_ASR_MODEL: ${MI_ASR_MODEL:-large-v3-turbo}
+  MI_DIARIZATION_ENABLED: ${MI_DIARIZATION_ENABLED:-true}
+  MI_DATABASE_URL: ${MI_DATABASE_URL:-}
+  MI_DELETE_MEDIA_AFTER_DAYS: ${MI_DELETE_MEDIA_AFTER_DAYS:-0}
+  MI_UI_PASSWORD: ${MI_UI_PASSWORD:?Set MI_UI_PASSWORD in .env before deploying}
+  MI_API_KEY: ${MI_API_KEY:-}
+  MI_SESSION_SECRET: ${MI_SESSION_SECRET:-}
+  MI_ALLOW_PATH_IMPORT: "false"
+  HF_TOKEN: ${HF_TOKEN:-}
+
+services:
+  ollama:
+    image: ollama/ollama:latest          # pin a tested version tag for production
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  ollama-pull:                           # one-shot: downloads the AI model the first time
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${MI_LLM_MODEL:-qwen3.5:4b}"]
+    restart: "no"
+
+  meetflow:
+    image: ${MEETFLOW_IMAGE:-meetflow:local}
+    build: .
+    restart: unless-stopped
+    environment: *app-env
+    ports:
+      - "${MEETFLOW_PORT:-8000}:8000"
+    volumes:
+      - data:/data
+      - models:/models
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # Optional HTTPS with automatic certificates:  docker compose --profile https up -d
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      - meetflow
+
+  # Optional PostgreSQL:  docker compose --profile postgres up -d
+  # and set MI_DATABASE_URL=postgresql+psycopg://meetflow:<password>@postgres:5432/meetflow
+  postgres:
+    image: postgres:16
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: meetflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: meetflow
+    volumes:
+      - pg:/var/lib/postgresql/data
+
+volumes:
+  ollama:
+  data:
+  models:
+  caddy:
+  pg:

@@ -1,0 +1,61 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Recordings, transcripts, databases and exports: NEVER commit (spec section 16)
+storage/**
+!storage/*/
+!storage/*/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+samples/
+benchmarks/datasets/*
+!benchmarks/datasets/README.md
+benchmarks/results/*
+!benchmarks/results/.gitkeep
+benchmarks/reference_outputs/*
+!benchmarks/reference_outputs/README.md
+
+# Media files anywhere
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.opus
+*.mp4
+*.mov
+*.mkv
+*.webm
+# ...except the synthetic sample audio used by the public demo
+!site/demo/media/*.mp3
+
+# Model weights / caches
+models/
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+.cache/
+mlruns/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+_site/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

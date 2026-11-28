@@ -1,0 +1,9 @@
+# Caddy obtains and renews HTTPS certificates automatically for {$DOMAIN}.
+# Point your domain's DNS A record at the server first.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy meetflow:8000
+	request_body {
+		max_size 4GB
+	}
+}

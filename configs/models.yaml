@@ -1,0 +1,36 @@
+# Model configuration. Every value can be overridden with an environment
+# variable (see .env.example) or from the Settings page in the app.
+# Business logic never hard-codes a model name: it always reads from here.
+
+asr:
+  provider: faster_whisper          # faster_whisper | fake
+  model: large-v3-turbo             # tiny | base | small | medium | large-v3 | large-v3-turbo | distil-large-v3
+  device: auto                      # auto | cpu | cuda   (CTranslate2 has no Apple GPU backend, so Macs use cpu)
+  compute_type: int8                # int8 is fastest on CPU; use float16 on an NVIDIA GPU
+  beam_size: 5
+  vad_filter: true                  # skip silence; reduces hallucinated text on quiet audio
+  condition_on_previous_text: false # false avoids repetition loops on long recordings
+  language: null                    # null = auto-detect, or an ISO code such as en, hi, ta
+  cpu_threads: 0                    # 0 = let the library decide
+
+diarization:
+  enabled: true
+  provider: pyannote                # pyannote | fake
+  model: pyannote/speaker-diarization-community-1
+  device: auto                      # auto | mps | cuda | cpu
+
+llm:
+  provider: ollama                  # ollama | openai_compatible | fake
+  model: qwen3.5:4b                 # try qwen3-vl:8b-instruct for better extraction at lower speed
+  base_url: http://localhost:11434  # for openai_compatible use e.g. https://api.groq.com/openai/v1
+  temperature: 0.1
+  num_ctx: 32768                    # context window sent to Ollama
+  think: false                      # disable "thinking" mode on models that support it (faster, cleaner JSON)
+  timeout_s: 900
+  keep_alive: 5m
+  max_chunk_chars: 40000            # transcripts longer than this are processed in windows
+  max_retries: 2                    # re-ask the model when its JSON fails validation
+
+embeddings:
+  enabled: false                    # optional: semantic matching of tasks across meetings
+  model: nomic-embed-text           # pull with: ollama pull nomic-embed-text

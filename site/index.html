@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080c">
+  <title>MeetFlow · From meeting to execution, privately</title>
+  <meta name="description" content="MeetFlow turns meeting recordings into speaker-labelled transcripts, minutes, accountable action items and an execution roadmap, using local AI on your own machine.">
+  <meta property="og:title" content="MeetFlow: from meeting to execution, privately">
+  <meta property="og:description" content="Recordings → transcript → minutes → action items → roadmap. Local AI, evidence for every task, nothing leaves your machine.">
+  <meta property="og:image" content="{{SITE_URL}}assets/screens/actions.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="demo/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.87M16 4.13a3 3 0 0 1 0 5.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 9a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="demo/assets/img/logo.svg" alt="">MeetFlow <small>v{{VERSION}}</small></a>
+  <nav class="nav-links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#trust">Trust</a><a href="#download">Download</a><a href="#faq">FAQ</a></nav>
+  <span class="spacer"></span>
+  <a class="btn sm" href="https://github.com/{{REPO}}"><svg class="i"><use href="#i-github"/></svg><span>GitHub</span></a>
+  <a class="btn sm primary" href="#download">Get MeetFlow</a>
+</div></header>
+
+<main id="top">
+  <section class="hero" style="padding-top:88px"><div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Mac app · Local AI · Private by design</span>
+    <h1>From meeting to <span class="grad">execution</span>, without your data leaving the room.</h1>
+    <p class="lead">MeetFlow turns recordings into a speaker-labelled transcript, minutes, accountable action items and a dependency-aware roadmap. Every task links back to the exact words spoken.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/{{REPO}}/releases/latest/download/MeetFlow-macOS-arm64.dmg"><svg class="i"><use href="#i-apple"/></svg>Download for macOS</a>
+      <a class="btn" href="demo/"><svg class="i"><use href="#i-play"/></svg>Try the live demo</a>
+    </div>
+    <div class="trust"><span><svg class="i"><use href="#i-check"/></svg>Free Mac app</span><span><svg class="i"><use href="#i-check"/></svg>No cloud account</span><span><svg class="i"><use href="#i-check"/></svg>Works offline</span>
+      <span><svg class="i"><use href="#i-check"/></svg>Nothing becomes a task until you approve it</span></div>
+    <div class="frame-wrap">
+      <div class="frame"><img src="assets/screens/actions.jpg" alt="MeetFlow action-item review: each item shows owner, deadline, confidence, warnings and the transcript evidence" width="2160" height="1350"></div>
+      <div class="pill" aria-hidden="true"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Weekly review</b><span class="muted">Finding action items</span><span class="pct">72%</span></div>
+    </div>
+  </div></section>
+
+  <section id="how"><div class="wrap center">
+    <div class="kicker">How it works</div>
+    <h2 class="title">Five steps, two human checkpoints</h2>
+    <p class="sub">AI does the heavy lifting. You stay in control of what counts as a decision and who owns what.</p>
+    <div class="flow" style="text-align:left">
+      <div class="step"><div class="num">01</div><h3>Upload</h3><p>Audio or video, any length. Audio is extracted from video automatically.</p></div>
+      <div class="step"><div class="num">02</div><h3>Transcript</h3><p>Local speech-to-text plus speaker detection. Name the voices, fix any words.</p><span class="gate">You approve</span></div>
+      <div class="step"><div class="num">03</div><h3>Minutes</h3><p>Summary, decisions vs proposals, risks and open questions.</p></div>
+      <div class="step"><div class="num">04</div><h3>Action items</h3><p>Owner, deadline and evidence for each one. Vague items are flagged.</p><span class="gate">You approve</span></div>
+      <div class="step"><div class="num">05</div><h3>Roadmap</h3><p>Workstreams, dependencies, milestones and a timeline across meetings.</p></div>
+    </div>
+  </div></section>
+
+  <section id="features"><div class="wrap">
+    <div class="center"><div class="kicker">Features</div><h2 class="title">Everything a meeting should turn into</h2></div>
+    <div class="features">
+      <div class="feature wide"><div><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><h3>Who said what, and when</h3>
+        <p>Speaker-labelled transcripts with clickable timestamps that play the recording. Correct a word or a speaker and it's saved as a new version. The original is never overwritten.</p></div>
+        <img src="assets/screens/transcript.jpg" alt="Transcript with named speakers, talk-time bars and search" loading="lazy"></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-file"/></svg></div><h3>Minutes that separate decisions from ideas</h3><p>A proposal is never presented as a decision. Confirm, reclassify or reject each one.</p></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-tasks"/></svg></div><h3>Accountable action items</h3><p>“By Friday” becomes a real date. Missing owners, group owners (“we”) and vague deadlines are flagged, never guessed.</p></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-route"/></svg></div><h3>Execution roadmap</h3><p>Workstreams, a timeline and a dependency graph, with cycles, impossible deadlines and overloaded owners caught for you.</p></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-memory"/></svg></div><h3>Memory across meetings</h3><p>When next week's meeting moves a deadline, MeetFlow suggests updating the existing task and keeps the full history.</p></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-mic"/></svg></div><h3>Any audio → diarized transcript <span class="tag-new">Extra</span></h3><p>Interviews, podcasts, lectures, focus groups: get a speaker-labelled transcript as Word, PDF, SRT, VTT, CSV or JSON.</p></div>
+      <div class="feature"><div class="ic"><svg class="i"><use href="#i-download"/></svg></div><h3>Exports people actually use</h3><p>Minutes, action items, transcripts and roadmaps as Word, PDF, Markdown or CSV.</p></div>
+    </div>
+  </div></section>
+
+  <section id="trust"><div class="wrap">
+    <div class="kicker">Built to be trusted</div>
+    <h2 class="title">AI suggests. People decide.</h2>
+    <p class="sub">MeetFlow is designed around the ways meeting AI usually goes wrong.</p>
+    <div class="trustlist">
+      <div><svg class="i"><use href="#i-check"/></svg><p><b>Evidence for every task</b><span>Each action item and decision links to the transcript lines it came from. Items without evidence are flagged.</span></p></div>
+      <div><svg class="i"><use href="#i-check"/></svg><p><b>No invented owners or deadlines</b><span>If a name or date isn't in the transcript, it's removed and marked for you to fill in.</span></p></div>
+      <div><svg class="i"><use href="#i-check"/></svg><p><b>Human approval gates</b><span>Nothing reaches the task board or roadmap until you approve it.</span></p></div>
+      <div><svg class="i"><use href="#i-check"/></svg><p><b>Full audit trail</b><span>Every edit, reassignment and deadline change is versioned with who, when and why.</span></p></div>
+      <div><svg class="i"><use href="#i-lock"/></svg><p><b>Private by default</b><span>Speech, speaker detection and the language model all run on your machine. External AI APIs are blocked unless you explicitly allow them.</span></p></div>
+      <div><svg class="i"><use href="#i-lock"/></svg><p><b>You own the data</b><span>Recordings stay in a folder you control, with an optional auto-delete policy for original recordings.</span></p></div>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/screens/minutes.jpg" alt="Minutes with decisions and proposals" loading="lazy"><figcaption>Minutes: decisions vs proposals, risks, open questions</figcaption></figure>
+      <figure><img src="assets/screens/timeline.jpg" alt="Roadmap timeline" loading="lazy"><figcaption>Roadmap timeline by workstream</figcaption></figure>
+      <figure><img src="assets/screens/graph.jpg" alt="Dependency graph" loading="lazy"><figcaption>Dependencies: stated in the meeting vs inferred by AI</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="numbers"><div class="wrap">
+    <div class="kicker">Measured, not promised</div>
+    <h2 class="title">On a fanless MacBook Air (M5, 16 GB)</h2>
+    <div class="bench">
+      <div><b class="grad">111 s</b><span>to process a 68-second, 3-person meeting end to end</span></div>
+      <div><b>5.7%</b><span>word error rate on that recording</span></div>
+      <div><b>3 / 3</b><span>speakers separated correctly</span></div>
+      <div><b>3 / 3</b><span>commitments found with the right deadlines and order</span></div>
+    </div>
+    <p class="note">One clean, synthetic test recording processed with large-v3-turbo, pyannote community-1 and qwen3.5:4b. Real meetings with noise and crosstalk will score lower. MeetFlow includes an evaluation script to measure accuracy on your own recordings.</p>
+  </div></section>
+
+  <section id="download"><div class="wrap">
+    <div class="center"><div class="kicker">Download</div><h2 class="title">Get MeetFlow for your Mac</h2>
+      <p class="sub">A normal Mac app: download, drag to Applications, open. A setup assistant prepares the local AI the first time.</p></div>
+    <div class="downloads">
+      <div class="dl hl"><h3><svg class="i"><use href="#i-apple"/></svg>macOS · Apple silicon</h3>
+        <p>Everything runs on your Mac, using its GPU for speaker detection. Recordings never leave it.</p>
+        <p class="req">macOS 13 or later · M1 or newer · 16 GB RAM recommended · about 10 GB free disk</p>
+        <ol class="steps-mini"><li>Open <b>MeetFlow-macOS-arm64.dmg</b> and drag MeetFlow to Applications.</li>
+          <li>Open MeetFlow. The first time, macOS asks you to confirm it (see the FAQ).</li>
+          <li>The setup assistant downloads the AI engine and models (10–30 min, once).</li></ol>
+        <div class="actions"><a class="btn primary" href="https://github.com/{{REPO}}/releases/latest/download/MeetFlow-macOS-arm64.dmg"><svg class="i"><use href="#i-download"/></svg>Download for macOS</a>
+          <a class="btn sm" href="https://github.com/{{REPO}}/releases">All releases</a></div></div>
+      <div class="dl"><h3><svg class="i"><use href="#i-server"/></svg>Windows &amp; Linux</h3>
+        <p>A native app is planned. Today you can run MeetFlow with Docker and use it in your browser, on your own computer or a server for a team.</p>
+        <p class="req">Docker · 16 GB RAM, or an NVIDIA GPU for speed</p>
+        <div class="codebox"><code id="docker-cmd">docker compose up -d</code><button type="button" data-copy="docker-cmd">Copy</button></div>
+        <div class="actions"><a class="btn sm" href="https://github.com/{{REPO}}/blob/main/docs/DEPLOYMENT_GUIDE.md#4-optional-run-on-windows-linux-or-a-server">Docker guide</a></div></div>
+      <div class="dl"><h3><svg class="i"><use href="#i-code"/></svg>Developers</h3>
+        <p>Python + FastAPI + LangGraph. The web interface has no build step. Clone, set up, run, or install from Terminal.</p>
+        <p class="req">Python 3.10+ · Ollama</p>
+        <div class="codebox"><code id="install-cmd">curl -fsSL {{SITE_URL}}install.sh | bash</code><button type="button" data-copy="install-cmd">Copy</button></div>
+        <div class="actions"><a class="btn sm" href="https://github.com/{{REPO}}"><svg class="i"><use href="#i-github"/></svg>Repository</a>
+          <a class="btn sm" href="https://github.com/{{REPO}}/blob/main/docs/PRODUCT_DOCUMENTATION.md">Product docs</a></div></div>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <div class="center"><div class="kicker">FAQ</div><h2 class="title">Questions</h2></div>
+    <div class="faq">
+      <details><summary>Does anything leave my computer?</summary><p>No. Speech-to-text, speaker detection and the language model all run locally. The only downloads are the AI models themselves, once. If you choose to connect an external AI API, MeetFlow refuses to send transcripts unless you explicitly allow it.</p></details>
+      <details><summary>Is the live demo processing real audio?</summary><p>The demo shows a real sample meeting and a short interview that MeetFlow processed on a MacBook Air. It's read-only. Download the app to process your own recordings.</p></details>
+      <details><summary>Which languages work?</summary><p>Speech-to-text uses Whisper, which supports many languages, including Hindi, Tamil, Telugu, Bengali and other Indian languages, with automatic detection. Minutes and tasks work best in English.</p></details>
+      <details><summary>How long does processing take?</summary><p>In our test on a 16 GB MacBook Air, transcription and speaker detection took 56 seconds for 68 seconds of audio, and minutes, tasks and the roadmap took about a minute more. Longer recordings take proportionally longer; a GPU server is much faster.</p></details>
+      <details><summary>macOS says it can't verify the developer. What do I do?</summary><p>MeetFlow isn't signed with a paid Apple developer certificate yet, so macOS asks you to confirm it once. Open MeetFlow, click <b>Done</b> on the warning, then go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to MeetFlow. You only do this once.</p></details>
+      <details><summary>How big is it?</summary><p>The download is about 20 MB. On first launch the setup assistant downloads the AI engine (about 2 GB), the speech model (about 1.5 GB) and the language model via Ollama (about 3.5 GB). Everything stays in MeetFlow's folder and Ollama's model folder, and you can delete it any time.</p></details>
+      <details><summary>Windows or Linux?</summary><p>A native app is planned. For now, run MeetFlow with Docker (Windows via WSL2 + Docker Desktop) and use it in your browser.</p></details>
+      <details><summary>What about consent?</summary><p>Only record and process meetings where everyone has agreed. MeetFlow reminds you on every upload and lets you auto-delete original recordings after a set number of days.</p></details>
+    </div>
+  </div></section>
+
+  <div class="wrap"><div class="final">
+    <h2 class="title">Your meetings, turned into plans, on your Mac</h2>
+    <p class="sub" style="margin:0 auto 24px">Free, private and offline after setup. Or look around the live demo first.</p>
+    <div class="cta" style="margin-top:0"><a class="btn primary" href="https://github.com/{{REPO}}/releases/latest/download/MeetFlow-macOS-arm64.dmg"><svg class="i"><use href="#i-apple"/></svg>Download for macOS</a><a class="btn" href="demo/"><svg class="i"><use href="#i-play"/></svg>Open the live demo</a></div>
+  </div></div>
+</main>
+
+<footer><div class="wrap">
+  <span>MeetFlow · Local-first meeting intelligence</span>
+  <span><a href="https://github.com/{{REPO}}">GitHub</a> · <a href="https://github.com/{{REPO}}/releases">Releases</a> · <a href="https://github.com/{{REPO}}/blob/main/docs/PRODUCT_DOCUMENTATION.md">Documentation</a></span>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

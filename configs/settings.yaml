@@ -1,0 +1,14 @@
+# Application settings. Environment variables (prefix MI_) override these.
+
+app:
+  storage_dir: storage                 # uploads, audio, transcripts, exports and the SQLite DB live here
+  database_url: null                   # null = sqlite:///<storage_dir>/meeting_intelligence.db
+                                       # PostgreSQL: postgresql+psycopg://user:pass@host:5432/dbname
+  max_upload_mb: 4096
+  delete_media_after_days: 0           # 0 = keep recordings forever; >0 deletes original media (not transcripts) after N days
+  api_key: null                        # set MI_API_KEY in production; the UI sends it automatically
+  allow_external_llm: false            # must be true before transcripts may be sent to a non-local LLM API
+  allow_path_import: false             # allow importing a file by its path on the server (handy locally)
+  sync_jobs: false                     # run jobs inline (tests only)
+  overload_threshold: 5                # open tasks per owner before a workload warning
+  log_level: INFO

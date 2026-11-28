@@ -1,0 +1,76 @@
+# Cut a release:  git tag v1.0.0 && git push origin v1.0.0
+# Produces a GitHub Release with:
+#   • MeetFlow-macOS-arm64.dmg   the ready-to-install Mac app (built and test-installed on an Apple-silicon runner)
+#   • a source zip + release notes
+# and (optional, for servers) a Docker image on GitHub Container Registry: ghcr.io/<owner>/<repo>:1.0.0 and :latest
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  github-release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches backend/version.py
+        run: |
+          VERSION=$(python3 -c "import re;print(re.search(r'VERSION = \"(.+)\"', open('backend/version.py').read())[1])")
+          [ "v$VERSION" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match VERSION $VERSION"; exit 1; }
+      - name: Build source bundle
+        run: |
+          NAME="meetflow-${GITHUB_REF_NAME#v}"
+          git archive --format=zip --prefix="$NAME/" -o "$NAME.zip" HEAD
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" meetflow-*.zip --title "MeetFlow $GITHUB_REF_NAME" --generate-notes
+
+  macos-app:
+    needs: github-release
+    runs-on: macos-latest          # Apple silicon
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build MeetFlow.app + DMG (clean engine install + tests inside it)
+        run: python3 packaging/macos/build_app.py --repo "${{ github.repository }}" --verify
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/MeetFlow-macOS-arm64.dmg dist/requirements.lock --clobber
+
+  docker-image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
